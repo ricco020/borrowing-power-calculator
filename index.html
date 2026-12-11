@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much can I borrow with existing debts? Debt-to-income borrowing power calculator</title>
+<meta name="description" content="Enter your gross monthly income, the loan payments you already have, the rate and the term: see the largest payment a lender allows at 33, 35, 36 or 43 % debt-to-income, the loan it supports and what a car payment costs you in borrowing power.">
+<link rel="canonical" href="https://ricco020.github.io/borrowing-power-calculator/">
+<style>:root{--ink:#12263a;--teal:#0b7a75;--sand:#f4efe6;--line:#d5cdbd}*{box-sizing:border-box}body{margin:0;font:17px/1.55 Georgia,serif;color:var(--ink);background:var(--sand)}main{max-width:860px;margin:0 auto;padding:26px 16px 60px}h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px;color:var(--teal)}h2{margin-top:30px;color:var(--teal)}.box{background:#fff;border:1px solid var(--line);padding:16px;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 22px}label{display:block;margin:8px 0 2px;font-size:15px}input,select{font:600 20px Georgia,serif;width:100%;max-width:260px;padding:6px 8px;border:1px solid var(--line);background:#fff}#out{grid-column:1/-1;margin-top:14px;font-size:19px}#out b{color:var(--teal)}table{width:100%;border-collapse:collapse;font-size:15px}th{background:var(--teal);color:#fff;padding:6px;text-align:left}td{border:1px solid var(--line);padding:6px}.scroll{overflow-x:auto}.app{border-left:4px solid var(--teal);background:#fff;padding:12px 16px;margin-top:28px}.note{color:#5a6b7a;font-size:14px}</style></head><body><main>
+<h1>How much can I borrow with existing debts?</h1>
+<p>Lenders cap all your loan payments at a share of your gross income, the debt-to-income ratio (DTI). Whatever you already pay each month (car, student loan, credit cards) comes off that cap before the new loan gets anything. This page shows the payment left, the loan it supports and the price you can reach with your down payment.</p>
+<div class="box"><div>
+<label for="i">Gross monthly income</label><input id="i" type="number" min="0" value="5000" inputmode="decimal">
+<label for="d">Loan payments you already have, per month</label><input id="d" type="number" min="0" value="300" inputmode="decimal">
+<label for="k">Debt-to-income cap</label><select id="k"><option value="33">33 %</option><option value="35">35 % (France, HCSF)</option><option value="36" selected>36 % (common US guideline)</option><option value="43">43 %</option></select></div><div>
+<label for="r">Interest rate (% a year)</label><input id="r" type="number" min="0" step="0.01" value="6" inputmode="decimal">
+<label for="n">Term (months)</label><input id="n" type="number" min="1" max="600" value="360" inputmode="numeric">
+<label for="p">Down payment</label><input id="p" type="number" min="0" value="40000" inputmode="decimal"></div>
+<div id="out" aria-live="polite"></div></div>
+<h2>How it works</h2>
+<p>Maximum new payment = income x DTI cap - existing payments, never below zero. The loan that payment supports is the fixed-rate formula run backwards: loan = payment x ((1+r)^n - 1) / (r x (1+r)^n), with r the monthly rate and n the months. The price you can reach is that loan plus your down payment.</p>
+<h2>What an existing payment costs you</h2>
+<p>Income 5,000 a month, 6 % over 360 months, 36 % cap:</p>
+<div class="scroll"><table><thead><tr><th>Existing payments</th><th>Payment left for the loan</th><th>Loan you can get</th><th>Borrowing power lost</th></tr></thead><tbody><tr><td>0</td><td>1,800</td><td><b>300,225</b></td><td>0</td></tr><tr><td>150</td><td>1,650</td><td><b>275,206</b></td><td>25,019</td></tr><tr><td>300</td><td>1,500</td><td><b>250,187</b></td><td>50,037</td></tr><tr><td>450</td><td>1,350</td><td><b>225,169</b></td><td>75,056</td></tr><tr><td>600</td><td>1,200</td><td><b>200,150</b></td><td>100,075</td></tr></tbody></table></div>
+<h2>Same household, different caps</h2>
+<p>Income 5,000, 300 of existing payments, 6 % over 360 months:</p>
+<div class="scroll"><table><thead><tr><th>DTI cap</th><th>Payment left</th><th>Loan you can get</th></tr></thead><tbody><tr><td>33 %</td><td>1,350</td><td><b>225,169</b></td></tr><tr><td>35 %</td><td>1,450</td><td><b>241,848</b></td></tr><tr><td>36 %</td><td>1,500</td><td><b>250,187</b></td></tr><tr><td>43 %</td><td>1,850</td><td><b>308,564</b></td></tr></tbody></table></div>
+<p class="note">Fixed rate, equal monthly payments. Real lenders also count taxes, insurance, HOA fees and their own rules (some use net income, some use 28 % for housing alone), so this is an estimate of the ceiling, not an approval.</p>
+<p>Already have offers? <a href="https://ricco020.github.io/loan-true-rate-calculator/">Find the true APR from a monthly payment</a> or <a href="https://ricco020.github.io/refinance-break-even-calculator/">check a refinance break-even</a>.</p>
+<div class="app"><b>Loan Calculator for Android</b><br>This affordability check, plus offer comparison, refinance, extra payments and the full amortization schedule, saved on your phone. Free with ads, optional Pro purchase. <a href="https://play.google.com/store/apps/details?id=com.play3rs.loancalc&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dborrowing-power">Get it on Google Play</a></div>
+</main><script>function amountFor(p,apr,n){if(p<=0||n<=0)return 0;const r=apr/1200;if(r===0)return p*n;const f=Math.pow(1+r,n);return p*(f-1)/(r*f)}
+function afford(inc,debts,down,apr,n,dti){if(dti===undefined)dti=36;const mp=Math.max(0,inc*dti/100-debts);const ml=amountFor(mp,apr,n);return {mp:mp,ml:ml,price:ml+down}}
+if(typeof module!=="undefined")module.exports={amountFor,afford};
+const $=id=>document.getElementById(id);const f=x=>Math.round(x).toLocaleString();
+function show(){const r=afford(+$("i").value,+$("d").value||0,+$("p").value||0,+$("r").value,Math.round(+$("n").value),+$("k").value);
+$("out").innerHTML=r.mp<=0?"No room left: your existing payments already reach the cap.":"Payment left for the new loan: <b>"+f(r.mp)+"</b> a month.<br>Loan it supports: <b>"+f(r.ml)+"</b>. With your down payment you can reach a price of <b>"+f(r.price)+"</b>."}
+["i","d","k","r","n","p"].forEach(i=>$(i).oninput=show);show();
+</script></body></html>
