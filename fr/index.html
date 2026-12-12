@@ -1,0 +1,42 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capacité d&#x27;emprunt avec crédits en cours : calcul au taux d&#x27;endettement de 35 %</title>
+<meta name="description" content="Revenus nets mensuels, crédits en cours, taux et durée : voyez la mensualité maximale à 35 % d&#x27;endettement (règle HCSF), le prêt qu&#x27;elle permet et ce qu&#x27;un crédit auto vous coûte en capacité d&#x27;emprunt.">
+<link rel="canonical" href="https://ricco020.github.io/borrowing-power-calculator/fr/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/borrowing-power-calculator/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/borrowing-power-calculator/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/borrowing-power-calculator/de/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/borrowing-power-calculator/es/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/borrowing-power-calculator/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/borrowing-power-calculator/">
+<style>:root{--ink:#12263a;--teal:#0b7a75;--sand:#f4efe6;--line:#d5cdbd}*{box-sizing:border-box}body{margin:0;font:17px/1.55 Georgia,serif;color:var(--ink);background:var(--sand)}main{max-width:860px;margin:0 auto;padding:26px 16px 60px}h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px;color:var(--teal)}h2{margin-top:30px;color:var(--teal)}.box{background:#fff;border:1px solid var(--line);padding:16px;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 22px}label{display:block;margin:8px 0 2px;font-size:15px}input,select{font:600 20px Georgia,serif;width:100%;max-width:260px;padding:6px 8px;border:1px solid var(--line);background:#fff}#out{grid-column:1/-1;margin-top:14px;font-size:19px}#out b{color:var(--teal)}table{width:100%;border-collapse:collapse;font-size:15px}th{background:var(--teal);color:#fff;padding:6px;text-align:left}td{border:1px solid var(--line);padding:6px}.scroll{overflow-x:auto}.app{border-left:4px solid var(--teal);background:#fff;padding:12px 16px;margin-top:28px}.note{color:#5a6b7a;font-size:14px}</style></head><body><main>
+<p class="note" id="langs"><a href="https://ricco020.github.io/borrowing-power-calculator/">English</a> · <b>Français</b> · <a href="https://ricco020.github.io/borrowing-power-calculator/de/">Deutsch</a> · <a href="https://ricco020.github.io/borrowing-power-calculator/es/">Español</a> · <a href="https://ricco020.github.io/borrowing-power-calculator/pt/">Português</a></p>
+<h1>Capacité d’emprunt avec des crédits en cours</h1>
+<p>Depuis 2022, la règle du HCSF plafonne l’ensemble de vos mensualités de crédit, assurance comprise, à 35 % de vos revenus nets, sur 25 ans au plus (27 ans dans le neuf avec différé). Chaque crédit en cours (auto, conso, LOA) se retranche de ce plafond avant le nouveau prêt. Cette page calcule la mensualité restante, le prêt qu’elle finance et le prix accessible avec votre apport.</p>
+<div class="box"><div>
+<label for="i">Revenus nets par mois</label><input id="i" type="number" min="0" value="4000" inputmode="decimal">
+<label for="d">Mensualités de crédits en cours</label><input id="d" type="number" min="0" value="250" inputmode="decimal">
+<label for="k">Taux d’endettement maximal</label><select id="k"><option value="33">33 %</option><option value="35" selected>35 % (HCSF, assurance comprise)</option><option value="40">40 %</option></select></div><div>
+<label for="r">Taux du crédit (% par an, assurance comprise si possible)</label><input id="r" type="number" min="0" step="0.01" value="3.5" inputmode="decimal">
+<label for="n">Durée (mois)</label><input id="n" type="number" min="1" max="600" value="300" inputmode="numeric">
+<label for="p">Apport personnel</label><input id="p" type="number" min="0" value="30000" inputmode="decimal"></div>
+<div id="out" aria-live="polite"></div></div>
+<h2>Le calcul</h2>
+<p>Mensualité maximale = revenus x taux d’endettement - mensualités en cours, jamais sous zéro. Le prêt correspondant est la formule du prêt à taux fixe prise à l’envers : capital = mensualité x ((1+r)^n - 1) / (r x (1+r)^n), avec r le taux mensuel et n le nombre de mois. Le prix accessible = ce capital + l’apport.</p>
+<h2>Ce que coûte un crédit en cours</h2>
+<p>Revenus nets 4 000 par mois, 3,5 % sur 300 mois, plafond 35 % :</p>
+<div class="scroll"><table><thead><tr><th>Crédits en cours</th><th>Mensualité restante</th><th>Prêt finançable</th><th>Capacité perdue</th></tr></thead><tbody><tr><td>0</td><td>1 400</td><td><b>279 651</b></td><td>0</td></tr><tr><td>150</td><td>1 250</td><td><b>249 689</b></td><td>29 963</td></tr><tr><td>250</td><td>1 150</td><td><b>229 714</b></td><td>49 938</td></tr><tr><td>400</td><td>1 000</td><td><b>199 751</b></td><td>79 900</td></tr><tr><td>600</td><td>800</td><td><b>159 801</b></td><td>119 851</td></tr></tbody></table></div>
+<h2>Même foyer, plafonds différents</h2>
+<p>Revenus 4 000, 250 de crédits en cours, 3,5 % sur 300 mois :</p>
+<div class="scroll"><table><thead><tr><th>Taux d’endettement</th><th>Mensualité restante</th><th>Prêt finançable</th></tr></thead><tbody><tr><td>33 %</td><td>1 070</td><td><b>213 733</b></td></tr><tr><td>35 %</td><td>1 150</td><td><b>229 714</b></td></tr><tr><td>40 %</td><td>1 350</td><td><b>269 664</b></td></tr></tbody></table></div>
+<p class="note">Taux fixe, mensualités constantes. Les banques regardent aussi le reste à vivre, l’épargne et la stabilité des revenus : c’est une estimation du plafond, pas un accord de prêt.</p>
+<p>Vous avez déjà des offres ? <a href="https://ricco020.github.io/loan-true-rate-calculator/fr/">Retrouvez le vrai taux d’une mensualité</a>.</p>
+<div class="app"><b>Loan Calculator (Android)</b><br>Ce calcul de capacité, plus la comparaison d’offres, la renégociation, les remboursements anticipés et le tableau d’amortissement complet, enregistrés sur votre téléphone. Gratuite avec publicité, achat Pro facultatif. <a href="https://play.google.com/store/apps/details?id=com.play3rs.loancalc&amp;hl=fr&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dborrowing-power-fr">Disponible sur Google Play</a></div>
+</main><script>function amountFor(p,apr,n){if(p<=0||n<=0)return 0;const r=apr/1200;if(r===0)return p*n;const f=Math.pow(1+r,n);return p*(f-1)/(r*f)}
+function afford(inc,debts,down,apr,n,dti){if(dti===undefined)dti=36;const mp=Math.max(0,inc*dti/100-debts);const ml=amountFor(mp,apr,n);return {mp:mp,ml:ml,price:ml+down}}
+if(typeof module!=="undefined")module.exports={amountFor,afford};
+
+const $=id=>document.getElementById(id);const f=x=>Math.round(x).toLocaleString("fr-FR");
+function show(){const r=afford(+$("i").value,+$("d").value||0,+$("p").value||0,+$("r").value,Math.round(+$("n").value),+$("k").value);
+$("out").innerHTML=r.mp<=0?"Plus de marge : vos crédits en cours atteignent déjà le plafond.":"Mensualité disponible pour le nouveau prêt : <b>"+f(r.mp)+"</b> par mois.<br>Prêt finançable : <b>"+f(r.ml)+"</b>. Avec votre apport, prix accessible : <b>"+f(r.price)+"</b>."}
+["i","d","k","r","n","p"].forEach(i=>$(i).oninput=show);show();
+</script></body></html>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Cuánto me prestan con otros préstamos? Calculadora de capacidad de endeudamiento</title>
+<meta name="description" content="Ingresos netos al mes, cuotas que ya pagas, interés y plazo: la cuota máxima al 30, 35 o 40 % de endeudamiento, la hipoteca o el préstamo que permite y lo que te cuesta la cuota del coche.">
+<link rel="canonical" href="https://ricco020.github.io/borrowing-power-calculator/es/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/borrowing-power-calculator/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/borrowing-power-calculator/fr/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/borrowing-power-calculator/de/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/borrowing-power-calculator/es/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/borrowing-power-calculator/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/borrowing-power-calculator/">
+<style>:root{--ink:#12263a;--teal:#0b7a75;--sand:#f4efe6;--line:#d5cdbd}*{box-sizing:border-box}body{margin:0;font:17px/1.55 Georgia,serif;color:var(--ink);background:var(--sand)}main{max-width:860px;margin:0 auto;padding:26px 16px 60px}h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px;color:var(--teal)}h2{margin-top:30px;color:var(--teal)}.box{background:#fff;border:1px solid var(--line);padding:16px;margin:18px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 22px}label{display:block;margin:8px 0 2px;font-size:15px}input,select{font:600 20px Georgia,serif;width:100%;max-width:260px;padding:6px 8px;border:1px solid var(--line);background:#fff}#out{grid-column:1/-1;margin-top:14px;font-size:19px}#out b{color:var(--teal)}table{width:100%;border-collapse:collapse;font-size:15px}th{background:var(--teal);color:#fff;padding:6px;text-align:left}td{border:1px solid var(--line);padding:6px}.scroll{overflow-x:auto}.app{border-left:4px solid var(--teal);background:#fff;padding:12px 16px;margin-top:28px}.note{color:#5a6b7a;font-size:14px}</style></head><body><main>
+<p class="note" id="langs"><a href="https://ricco020.github.io/borrowing-power-calculator/">English</a> · <a href="https://ricco020.github.io/borrowing-power-calculator/fr/">Français</a> · <a href="https://ricco020.github.io/borrowing-power-calculator/de/">Deutsch</a> · <b>Español</b> · <a href="https://ricco020.github.io/borrowing-power-calculator/pt/">Português</a></p>
+<h1>¿Cuánto me prestan si ya pago otros préstamos?</h1>
+<p>Los bancos suelen limitar el total de tus cuotas a un 30 o 35 % de tus ingresos netos. Lo que ya pagas cada mes (coche, préstamo personal, tarjetas) se descuenta de ese límite antes que la nueva hipoteca. Esta página calcula la cuota que queda, el préstamo que cubre y el precio al que llegas con tu entrada.</p>
+<div class="box"><div>
+<label for="i">Ingresos netos al mes</label><input id="i" type="number" min="0" value="3200" inputmode="decimal">
+<label for="d">Cuotas de préstamos que ya pagas</label><input id="d" type="number" min="0" value="250" inputmode="decimal">
+<label for="k">Límite de endeudamiento</label><select id="k"><option value="30">30 %</option><option value="35" selected>35 % (recomendación habitual)</option><option value="40">40 %</option></select></div><div>
+<label for="r">Tipo de interés (% anual)</label><input id="r" type="number" min="0" step="0.01" value="3.0" inputmode="decimal">
+<label for="n">Plazo (meses)</label><input id="n" type="number" min="1" max="600" value="360" inputmode="numeric">
+<label for="p">Entrada (ahorro aportado)</label><input id="p" type="number" min="0" value="40000" inputmode="decimal"></div>
+<div id="out" aria-live="polite"></div></div>
+<h2>Cómo se calcula</h2>
+<p>Cuota máxima = ingresos x límite - cuotas actuales, nunca por debajo de cero. El préstamo es la fórmula del sistema francés al revés: capital = cuota x ((1+r)^n - 1) / (r x (1+r)^n), con r el interés mensual y n los meses. Precio alcanzable = capital + entrada.</p>
+<h2>Lo que cuesta una cuota que ya pagas</h2>
+<p>Ingresos netos 3.200 al mes, 3,0 % a 360 meses, límite 35 %:</p>
+<div class="scroll"><table><thead><tr><th>Cuotas actuales</th><th>Cuota que queda</th><th>Préstamo posible</th><th>Capacidad perdida</th></tr></thead><tbody><tr><td>0</td><td>1.120</td><td><b>265.652</b></td><td>0</td></tr><tr><td>150</td><td>970</td><td><b>230.074</b></td><td>35.578</td></tr><tr><td>250</td><td>870</td><td><b>206.355</b></td><td>59.297</td></tr><tr><td>400</td><td>720</td><td><b>170.776</b></td><td>94.876</td></tr><tr><td>600</td><td>520</td><td><b>123.338</b></td><td>142.314</td></tr></tbody></table></div>
+<h2>Mismo hogar, distintos límites</h2>
+<p>Ingresos 3.200, 250 de cuotas actuales, 3,0 % a 360 meses:</p>
+<div class="scroll"><table><thead><tr><th>Límite</th><th>Cuota que queda</th><th>Préstamo posible</th></tr></thead><tbody><tr><td>30 %</td><td>710</td><td><b>168.404</b></td></tr><tr><td>35 %</td><td>870</td><td><b>206.355</b></td></tr><tr><td>40 %</td><td>1.030</td><td><b>244.305</b></td></tr></tbody></table></div>
+<p class="note">Tipo fijo y cuotas iguales. Los bancos suelen financiar hasta el 80 % del valor de tasación y tienen en cuenta gastos e impuestos de la compra: es una estimación del techo, no una aprobación.</p>
+<p>¿Ya tienes ofertas? <a href="https://ricco020.github.io/loan-true-rate-calculator/es/">Calcula la TAE real a partir de la cuota</a>.</p>
+<div class="app"><b>Loan Calculator (Android)</b><br>Este cálculo, más la comparación de ofertas, la refinanciación, las amortizaciones anticipadas y el cuadro de amortización completo, guardado en tu móvil. Gratis con anuncios, compra Pro opcional. <a href="https://play.google.com/store/apps/details?id=com.play3rs.loancalc&amp;hl=es&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dborrowing-power-es">Disponible en Google Play</a></div>
+</main><script>function amountFor(p,apr,n){if(p<=0||n<=0)return 0;const r=apr/1200;if(r===0)return p*n;const f=Math.pow(1+r,n);return p*(f-1)/(r*f)}
+function afford(inc,debts,down,apr,n,dti){if(dti===undefined)dti=36;const mp=Math.max(0,inc*dti/100-debts);const ml=amountFor(mp,apr,n);return {mp:mp,ml:ml,price:ml+down}}
+if(typeof module!=="undefined")module.exports={amountFor,afford};
+
+const $=id=>document.getElementById(id);const f=x=>Math.round(x).toLocaleString("es-ES");
+function show(){const r=afford(+$("i").value,+$("d").value||0,+$("p").value||0,+$("r").value,Math.round(+$("n").value),+$("k").value);
+$("out").innerHTML=r.mp<=0?"Sin margen: tus cuotas actuales ya llegan al límite.":"Cuota disponible para el nuevo préstamo: <b>"+f(r.mp)+"</b> al mes.<br>Préstamo que permite: <b>"+f(r.ml)+"</b>. Con tu entrada llegas a un precio de <b>"+f(r.price)+"</b>."}
+["i","d","k","r","n","p"].forEach(i=>$(i).oninput=show);show();
+</script></body></html>
